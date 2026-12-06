@@ -647,3 +647,12 @@ body.p-page *::selection {
   height: 100%;
   object-fit: contain;
 }
+
+/* OnWard artwork is already 16:9, so let it fill the frame */
+.p-work__list > li:first-child .p-card__media {
+  padding: 0;
+}
+
+.p-work__list > li:first-child .p-card__media img {
+  object-fit: cover;
+}
