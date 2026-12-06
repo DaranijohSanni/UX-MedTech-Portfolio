@@ -638,8 +638,8 @@ body.p-page *::selection {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(0.75rem, 2vw, 1.25rem);
-  background: #f4f4f4;
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+  background: #fff;
 }
 
 .p-card__media img {
