@@ -219,6 +219,63 @@ a {
   line-height: 1.55;
 }
 
+.p-hero__status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.p-hero__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2e9e5b;
+}
+
+.p-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.p-hero__actions .p-contact__btn {
+  background: var(--p-accent);
+  color: #fff;
+}
+
+.p-hero__actions .p-contact__btn:hover {
+  background: #2b2b2b;
+}
+
+.p-hero__actions .p-hero__ghost {
+  background: transparent;
+  color: var(--p-text);
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.p-hero__actions .p-hero__ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.p-skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.6rem 1rem;
+  background: var(--p-accent);
+  color: #fff;
+  z-index: 100;
+}
+
+.p-skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
 /* -----------------------------------------------------------
    Work — stacked project cards
    ----------------------------------------------------------- */
@@ -425,7 +482,7 @@ a {
   color: var(--p-text);
   font-weight: 600;
   flex-shrink: 0;
-  min-width: 5.5rem;
+  min-width: 6.75rem;
 }
 
 /* -----------------------------------------------------------
