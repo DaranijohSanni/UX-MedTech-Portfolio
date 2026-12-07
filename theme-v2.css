@@ -656,3 +656,15 @@ body.p-page *::selection {
 .p-work__list > li:first-child .p-card__media img {
   object-fit: cover;
 }
+
+/* Stack the back link and eyebrow on small screens so the eyebrow aligns left */
+@media (max-width: 700px) {
+  .cs-hero__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .cs-hero__top .cs-eyebrow {
+    margin: 0;
+  }
+}
