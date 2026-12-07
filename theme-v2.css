@@ -900,3 +900,78 @@ body.p-page *::selection {
     letter-spacing: 0.14em;
   }
 }
+/* ===== Touch / mobile animations ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .p-nav {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .p-nav.nav-hidden {
+    transform: translateY(-100%);
+  }
+
+  @media (hover: none) {
+    /* Tap feedback */
+    .p-card:active {
+      background-color: #f2f2f2;
+    }
+
+    .p-card:active .p-card__title {
+      transform: translateX(6px);
+    }
+
+    .cs-next:active,
+    .cs-process li:active,
+    .p-about__list li:active {
+      background-color: #f5f5f5;
+    }
+
+    .p-nav__link:active {
+      color: var(--red);
+    }
+
+    /* Work row under the thumb gets the hover treatment */
+    .p-card.is-active .p-card__title {
+      transform: translateX(8px);
+      color: var(--red);
+    }
+
+    .p-card.is-active::before {
+      transform: translateX(6px);
+    }
+
+    .p-card.is-active .p-card__media img {
+      filter: none;
+      transform: scale(1.04);
+    }
+
+    .p-card.is-active .p-card__result {
+      padding-left: 1.3rem;
+    }
+
+    .p-card.is-active .p-card__cta {
+      letter-spacing: 0.14em;
+    }
+
+    .p-work__list > li:has(.p-card.is-active)::after {
+      transform: scaleX(1);
+    }
+
+    /* Slide-in variety for lists */
+    .js .p-about__list li.rv:not(.in),
+    .js .cs-bullets li.rv:not(.in) {
+      transform: translateX(-18px);
+    }
+
+    /* Gentle idle float on the hero photo */
+    .p-hero__photo {
+      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both, float 6s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+  }
+}

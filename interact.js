@@ -61,6 +61,33 @@
       });
     }
 
+    /* Touch: highlight the work row nearest the middle of the screen */
+    if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+      var rows = document.querySelectorAll(".p-card");
+      var focus = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          e.target.classList.toggle("is-active", e.isIntersecting);
+        });
+      }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+      rows.forEach(function (r) { focus.observe(r); });
+    }
+
+    /* Mobile nav tucks away while reading, returns on scroll up */
+    var nav = document.querySelector(".p-nav");
+    if (nav) {
+      var lastY = window.scrollY;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        if (window.innerWidth <= 860) {
+          if (y > lastY + 6 && y > 140) nav.classList.add("nav-hidden");
+          else if (y < lastY - 6 || y < 140) nav.classList.remove("nav-hidden");
+        } else {
+          nav.classList.remove("nav-hidden");
+        }
+        lastY = y;
+      }, { passive: true });
+    }
+
     /* Hero photo tilt (mouse only) */
     var hero = document.querySelector(".p-hero");
     var photo = document.querySelector(".p-hero__photo");
